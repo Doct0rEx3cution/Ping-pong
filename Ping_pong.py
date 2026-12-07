@@ -36,8 +36,9 @@ clock = time.Clock()
 FPS = 60
 game = True
 font = font.Font(None, 70)
-Hero_R = Player('zoink.png', 640, 250, 5, 60, 80)
-Hero_L = Player ('wpopoff.png', 0, 250, 5, 60, 80)
+Hero_R = Player('zoink.png', 620, 250, 5, 80, 80)
+Hero_L = Player ('wpopoff.png', 0, 250, 5, 80, 80)
+Ball = GameSprite('ORB.png', 310, 255, 0, 80, 80)
 
 win = font.render ('YOU WIN!', True, (255, 215, 0))
 lose = font.render ('YOU LOSE!', True, (255, 0, 0))
@@ -57,6 +58,7 @@ while game:
 
         Hero_R.reset() #отрисовка игрока
         Hero_L.reset()
+        Ball.reset()
 
  
     display.update() #обновляется содержение экрана на каждом шаге цикла вайл
