@@ -19,18 +19,25 @@ class GameSprite (sprite.Sprite):
         window.blit(self.image, (self.rect.x, self.rect.y))
 
 class Player (GameSprite):
-    def update(self):
+    def update_R(self):
         keys_pressed = key.get_pressed()
-        if keys_pressed[K_LEFT] and self.rect.x > 0:
-            self.rect.x -= self.speed
-        if keys_pressed[K_RIGHT] and self.rect.x < 640:
-            self.rect.x += self.speed
+        if keys_pressed[K_UP] and self.rect.y > 0:
+            self.rect.y -= self.speed
+        if keys_pressed[K_DOWN] and self.rect.y < 420:
+            self.rect.y += self.speed
+    def update_L(self):
+        keys_pressed = key.get_pressed()
+        if keys_pressed[K_w] and self.rect.y > 0:
+            self.rect.y -= self.speed
+        if keys_pressed[K_s] and self.rect.y < 420:
+            self.rect.y += self.speed
 
 clock = time.Clock()
 FPS = 60
 game = True
 font = font.Font(None, 70)
-Hero = Player('zoink.png', 350, 420, 5, 60, 80)
+Hero_R = Player('zoink.png', 640, 250, 5, 60, 80)
+Hero_L = Player ('wpopoff.png', 0, 250, 5, 60, 80)
 
 win = font.render ('YOU WIN!', True, (255, 215, 0))
 lose = font.render ('YOU LOSE!', True, (255, 0, 0))
@@ -45,9 +52,11 @@ while game:
     if finish != True:
         window.blit(background,(0,0))
 
-        Hero.update() #задает движение игроку
+        Hero_R.update_R() #задает движение игроку
+        Hero_L.update_L()
 
-        Hero.reset() #отрисовка игрока
+        Hero_R.reset() #отрисовка игрока
+        Hero_L.reset()
 
  
     display.update() #обновляется содержение экрана на каждом шаге цикла вайл
