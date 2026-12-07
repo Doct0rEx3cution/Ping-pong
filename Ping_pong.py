@@ -71,6 +71,11 @@ while game:
             speed_y*= -1
         if ball.rect.y > 420:
             speed_y*= -1
- 
+        if sprite.collide_rect(ball, Hero_L):
+            speed_x= abs(speed_x)
+        if sprite.collide_rect(ball, Hero_R):
+            speed_x= -abs(speed_x)
+
+
     display.update() #обновляется содержение экрана на каждом шаге цикла вайл
     clock.tick(FPS) #задается фпс (частота обновленгия)
