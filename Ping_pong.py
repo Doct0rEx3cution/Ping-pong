@@ -38,11 +38,13 @@ game = True
 font = font.Font(None, 70)
 Hero_R = Player('zoink.png', 620, 250, 5, 80, 80)
 Hero_L = Player ('wpopoff.png', 0, 250, 5, 80, 80)
-Ball = GameSprite('ORB.png', 310, 255, 0, 80, 80)
+ball = GameSprite('ORB.png', 310, 255, 0, 80, 80)
 
 win = font.render ('YOU WIN!', True, (255, 215, 0))
 lose = font.render ('YOU LOSE!', True, (255, 0, 0))
 
+speed_x = 3
+speed_y = 3
 
 finish = False
 while game:
@@ -53,13 +55,22 @@ while game:
     if finish != True:
         window.blit(background,(0,0))
 
+
+        ball.rect.x += speed_x
+        ball.rect.y += speed_y
+
         Hero_R.update_R() #задает движение игроку
         Hero_L.update_L()
 
         Hero_R.reset() #отрисовка игрока
         Hero_L.reset()
-        Ball.reset()
+        ball.reset()
 
+
+        if ball.rect.y < 0:
+            speed_y*= -1
+        if ball.rect.y > 420:
+            speed_y*= -1
  
     display.update() #обновляется содержение экрана на каждом шаге цикла вайл
     clock.tick(FPS) #задается фпс (частота обновленгия)
