@@ -40,8 +40,8 @@ Hero_R = Player('zoink.png', 620, 250, 5, 80, 80)
 Hero_L = Player ('wpopoff.png', 0, 250, 5, 80, 80)
 ball = GameSprite('ORB.png', 310, 255, 0, 80, 80)
 
-win = font.render ('YOU WIN!', True, (255, 215, 0))
-lose = font.render ('YOU LOSE!', True, (255, 0, 0))
+win_L = font.render ('ZOINK WIN!', True, (255, 215, 0))
+win_R = font.render ('WPOPOFF WIN!', True, (255, 215, 0))
 
 speed_x = 3
 speed_y = 3
@@ -75,6 +75,13 @@ while game:
             speed_x= abs(speed_x)
         if sprite.collide_rect(ball, Hero_R):
             speed_x= -abs(speed_x)
+
+        if ball.rect.x > 700:
+            window.blit(win_R, (250, 250))
+            finish = True
+        if ball.rect.x < 0:
+            window.blit(win_L, (250, 250))
+            finish = True
 
 
     display.update() #обновляется содержение экрана на каждом шаге цикла вайл
